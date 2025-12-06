@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صفحة شخصية - Mostafa Mohamed</title>
+<style>
+/* Fonts & Reset */
+* {margin:0;padding:0;box-sizing:border-box;font-family:'Cairo', sans-serif;}
+body {line-height:1.6;color:#fff;background:#121212;}
+
+/* Buttons */
+.btn {padding:12px 25px;border:none;border-radius:8px;text-decoration:none;color:#fff;margin:5px;display:inline-flex;align-items:center;gap:8px;font-weight:600;transition:0.3s;}
+.btn-whatsapp {background:#25D366;}
+.btn-portfolio {background:#FF5722;}
+.btn-call {background:#2196F3;}
+.btn-buy {background:#FF9800;}
+.btn:hover {opacity:0.85;transform:translateY(-2px);}
+
+/* Hero */
+.hero {display:flex;justify-content:center;align-items:center;text-align:center;padding:60px 20px;background:#1E1E1E;border-bottom:2px solid #333;}
+.hero-img {width:150px;height:150px;border-radius:50%;object-fit:cover;margin-bottom:20px;border:3px solid #FF5722;}
+.hero h1 {font-size:2.5rem;margin-bottom:10px;color:#FF5722;}
+.hero p {font-size:1.2rem;margin-bottom:20px;color:#fff;}
+
+/* Sections */
+section {padding:50px 20px;}
+h2 {text-align:center;margin-bottom:30px;font-size:2rem;color:#FF5722;}
+
+/* About */
+.about p {max-width:600px;margin:0 auto;font-size:1.1rem;text-align:center;color:#ccc;}
+
+/* Services */
+.services .service-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;}
+.services .card {background:#1E1E1E;padding:25px;text-align:center;border-radius:15px;transition:0.3s;box-shadow:0 4px 15px rgba(0,0,0,0.5);}
+.services .card:hover {transform:translateY(-8px);box-shadow:0 8px 25px rgba(0,0,0,0.7);}
+.services .icon {font-size:2.5rem;margin-bottom:15px;}
+
+/* Pricing */
+.pricing .pricing-cards {display:flex;flex-wrap:wrap;justify-content:center;gap:25px;}
+.pricing .card {background:#1E1E1E;padding:25px;text-align:center;border-radius:15px;min-width:220px;transition:0.3s;box-shadow:0 4px 15px rgba(0,0,0,0.5);}
+.pricing .card:hover {transform:translateY(-8px);box-shadow:0 8px 25px rgba(0,0,0,0.7);}
+.pricing .card.middle {transform:scale(1.1);border:2px solid #FF5722;background:#272727;}
+.pricing .card h3 {margin-bottom:15px;color:#FF5722;font-size:1.5rem;}
+.pricing .card .price {font-size:2rem;font-weight:bold;margin-bottom:15px;color:#fff;}
+.pricing .card ul {list-style:none;text-align:left;margin:0;padding:0 10px;}
+.pricing .card ul li {padding:10px 0;border-bottom:1px solid #333;}
+.pricing .card ul li:last-child {border-bottom:none;}
+.pricing .card .buy-btn {margin-top:15px;}
+
+/* Portfolio */
+.portfolio .portfolio-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;}
+.portfolio .portfolio-item {width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:15px;position:relative;transition:0.3s;box-shadow:0 4px 15px rgba(0,0,0,0.5);border:2px solid #333;}
+.portfolio .portfolio-item img {width:100%;height:100%;object-fit:cover;transition:0.3s;}
+.portfolio .portfolio-item:hover {transform:scale(1.05);box-shadow:0 8px 25px rgba(0,0,0,0.7);}
+
+/* Testimonials */
+.testimonials .testimonial-cards {display:flex;flex-wrap:wrap;justify-content:center;gap:20px;align-items:flex-start;}
+.testimonials .card {background:#1E1E1E;padding:25px;border-radius:15px;min-width:200px;position:relative;transition:0.3s;box-shadow:0 4px 15px rgba(0,0,0,0.5);display:flex;flex-direction:column;align-items:center;}
+.testimonials .card:hover {transform:translateY(-8px);box-shadow:0 8px 25px rgba(0,0,0,0.7);}
+.testimonials .card.middle {transform:scale(1.1);border:2px solid #FF5722;}
+.testimonials img {width:80px;height:80px;border-radius:50%;margin-bottom:15px;border:2px solid #FF5722;}
+.testimonials p {text-align:center;font-weight:600;font-size:1rem;color:#fff;margin-bottom:10px;}
+.client {font-weight:700;color:#FF5722;}
+
+/* Contact */
+.contact .contact-buttons {display:flex;justify-content:center;flex-wrap:wrap;gap:15px;margin-top:20px;}
+.contact .btn i {font-size:1.2rem;}
+
+/* Footer */
+footer {text-align:center;padding:20px;background:#1E1E1E;color:#ccc;font-size:0.9rem;border-top:2px solid #333;}
+
+/* Responsive */
+@media(max-width:768px){
+  .hero h1 {font-size:2rem;}
+  .hero p {font-size:1rem;}
+  .pricing .pricing-cards, .testimonials .testimonial-cards {flex-direction:column;align-items:center;}
+  .pricing .card.middle, .testimonials .card.middle {transform:scale(1);border:none;}
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <img src="images/logop.png" alt="Hero Image" class="hero-img">
+    <h1>Mostafa Mohamed</h1>
+    <p>مبرمج ومطور ويب</p>
+    <div class="hero-buttons">
+      <a href="https://wa.me/201100318160" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> واتساب</a>
+      <a href="#portfolio" class="btn btn-portfolio"><i class="fas fa-eye"></i> رؤية الأعمال</a>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="about" id="about">
+  <h2>أنا مين؟</h2>
+  <p>مبرمج ومصمم صفحات شخصية احترافية، أساعدك تحصل على صفحة جذابة جاهزة للبيع في دقائق.</p>
+</section>
+
+<!-- Services Section -->
+<section class="services" id="services">
+  <h2>خدماتي</h2>
+  <div class="service-cards">
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h3>تصميم</h3>
+      <p>تصميم واجهات جذابة وسهلة الاستخدام.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💻</div>
+      <h3>تطوير ويب</h3>
+      <p>صفحات شخصية ومواقع خفيفة وسريعة.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📱</div>
+      <h3>تطبيقات</h3>
+      <p>تطوير تطبيقات بسيطة ومباشرة.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚡</div>
+      <h3>تحسين الأداء</h3>
+      <p>رفع سرعة الصفحات وتحسين تجربة المستخدم.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="pricing" id="pricing">
+  <h2>أسعاري</h2>
+  <div class="pricing-cards">
+    <div class="card"> 
+      <h3>ستاندرد</h3>
+      <div class="price">999ج</div>
+      <ul>
+        <li>صفحة شخصية جاهزة</li>
+        <li>تعديل نصوص وصور أساسية</li>
+        <li>دعم لمدة أسبوع</li>
+      </ul>
+      <a href="https://wa.me/0123456789?text=مرحبًا، أريد معرفة تفاصيل وأسعار باقة ستاندرد" class="btn btn-buy buy-btn"><i class="fab fa-whatsapp"></i> شراء</a>
+    </div>
+    <div class="card middle"> 
+      <h3>بلس</h3>
+      <div class="price">2499ج</div>
+      <ul>
+        <li>صفحة شخصية جاهزة بالكامل</li>
+        <li>تعديل نصوص وصور متقدمة</li>
+        <li>دعم لمدة شهر</li>
+        <li>تحسين الأداء والسرعة</li>
+      </ul>
+      <a href="https://wa.me/0123456789?text=مرحبًا، أريد معرفة تفاصيل وأسعار باقة بلس" class="btn btn-buy buy-btn"><i class="fab fa-whatsapp"></i> شراء</a>
+    </div>
+    <div class="card"> 
+      <h3>برو</h3>
+      <div class="price">3499ج</div>
+      <ul>
+        <li>صفحة شخصية احترافية كاملة</li>
+        <li>تصميم فريد حسب الطلب</li>
+        <li>دعم مستمر 3 أشهر</li>
+        <li>تحسين الأداء SEO</li>
+      </ul>
+      <a href="https://wa.me/0123456789?text=مرحبًا، أريد معرفة تفاصيل وأسعار باقة برو" class="btn btn-buy buy-btn"><i class="fab fa-whatsapp"></i> شراء</a>
+    </div>
+  </div>
+</section>
+
+<!-- Portfolio Section -->
+<section class="portfolio" id="portfolio">
+  <h2>أعمالي</h2>
+  <div class="portfolio-grid">
+    <div class="portfolio-item"><img src="images/WhatsApp Image 2025-12-06 at 8.20.42 PM.jpeg" alt="Project 1"></div>
+    <div class="portfolio-item"><img src="images/WhatsApp Image 2025-12-06 at 8.20.43 PM (1).jpeg" alt="Project 2"></div>
+    <div class="portfolio-item"><img src="images/WhatsApp Image 2025-12-06 at 8.20.43 PM (2).jpeg" alt="Project 3"></div>
+    <div class="portfolio-item"><img src="images/WhatsApp Image 2025-12-06 at 8.20.43 PM (3).jpeg" alt="Project 4"></div>
+    <div class="portfolio-item"><img src="images/WhatsApp Image 2025-12-06 at 8.20.43 PM (4).jpeg" alt="Project 5"></div>
+    <div class="portfolio-item"><img src="images/WhatsApp Image 2025-12-06 at 8.20.43 PM (5).jpeg" alt="Project 6"></div>
+    <div class="portfolio-item"><img src="images/WhatsApp Image 2025-12-06 at 8.20.43 PM (6).jpeg" alt="Project 7"></div>
+    <div class="portfolio-item"><img src="images/WhatsApp Image 2025-12-06 at 8.20.43 PM (7).jpeg" alt="Project 8"></div>
+    <div class="portfolio-item"><img src="images/9.jpeg" alt="Project 8"></div>
+    <div class="portfolio-item"><img src="images/10.jpeg" alt="Project 8"></div>
+    <div class="portfolio-item"><img src="images/11.jpeg" alt="Project 8"></div>
+    <div class="portfolio-item"><img src="images/12.jpeg" alt="Project 8"></div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials" id="testimonials">
+  <h2>آراء العملاء</h2>
+  <div class="testimonial-cards">
+    <div class="card">
+      <img src="images/boy.jpg" alt="Client 1">
+      <p>"خدمة رائعة جدًا، أنصح بها!"</p>
+      <div class="client">محمد علي </div>
+    </div>
+    <div class="card middle">
+      <img src="images/gir.jpg" alt="Client 2">
+      <p>"تجربة ممتازة وسريعة!"</p>
+      <div class="client">ساره محمد </div>
+    </div>
+    <div class="card">
+      <img src="images/boy3.png" alt="Client 3">
+      <p>"صفحة شخصية جذابة جدًا!"</p>
+      <div class="client">يوسف احمد</div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+  <h2>تواصل معي</h2>
+  <div class="contact-buttons">
+    <a href="https://wa.me/201100318160" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> واتساب</a>
+    <a href="tel:201100318160" class="btn btn-call"><i class="fas fa-phone"></i> اتصال</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 Mostafa Mohamed. كل الحقوق محفوظة.</p>
+</footer>
+
+<script>
+console.log("نسخة داكنة محسّنة مع زر شراء واتساب جاهز لكل باقة!");
+</script>
+
+</body>
+</html>
